@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PikiJim</title>
+<meta name="description" content="PikiJim. Ça pique un peu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23202a5c' d='M16 0l3 8 7-5-2 8 8 1-6 5 5 6-8 0 0 8-7-5-7 5 0-8-8 0 5-6-6-5 8-1-2-8 7 5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --fond: #ffc931; --encre: #202a5c; --ventre: #ff6f52; }
+  [data-teinte="1"] { --fond: #8fd6c2; --encre: #4a1942; --ventre: #ffd25e; }
+  [data-teinte="2"] { --fond: #ff8f78; --encre: #16334a; --ventre: #fff0d4; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    height: 100vh; height: 100svh; min-height: 480px;
+    display: grid; grid-template-rows: minmax(0, 1fr) auto auto;
+    overflow-x: hidden;
+    background: var(--fond); color: var(--encre);
+    font: 500 1.125rem/1.4 Outfit, system-ui, sans-serif;
+    transition: background-color .5s;
+  }
+  #piki {
+    width: 100%; height: 100%; min-height: 0; padding: 0;
+    border: 0; background: none; cursor: pointer; display: block;
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  h1 {
+    font: 400 min(20.5vw, 42vh)/.9 "Bowlby One", Impact, sans-serif;
+    text-align: center; white-space: nowrap;
+  }
+  footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem;
+    padding: 1.25rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+  a:hover { text-decoration-thickness: 4px; }
+  :focus-visible { outline: 4px solid var(--encre); outline-offset: -6px; border-radius: 8px; }
+  a:focus-visible { outline-offset: 4px; }
+  .qr {
+    position: absolute; top: clamp(1rem, 2.5vw, 2rem); right: clamp(1rem, 4vw, 3rem);
+    width: clamp(104px, 13vw, 168px);
+    text-align: center; font-size: clamp(.8rem, 1.2vw, 1rem);
+  }
+  .qr svg { display: block; width: 100%; height: auto; margin-bottom: .4rem; background: #fff; border-radius: 10px; }
+  .qr path { fill: var(--encre); }
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+</head>
+<body>
+<button id="piki" type="button" aria-label="Faire se hérisser Piki"><canvas aria-hidden="true"></canvas></button>
+<figure class="qr">
+  <svg viewBox="-4 -4 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code vers https://pikijim.github.io/"><path d="M0 0h7v1h-7zM9 0h1v1h-1zM11 0h1v1h-1zM13 0h3v1h-3zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h3v1h-3zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h4v1h-4zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM14 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h5v1h-5zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM12 5h4v1h-4zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM13 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h2v1h-2zM12 8h2v1h-2zM15 8h2v1h-2zM20 8h1v1h-1zM23 8h1v1h-1zM0 9h1v1h-1zM2 9h2v1h-2zM9 9h2v1h-2zM12 9h1v1h-1zM17 9h2v1h-2zM24 9h1v1h-1zM0 10h3v1h-3zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h5v1h-5zM14 10h1v1h-1zM20 10h1v1h-1zM22 10h3v1h-3zM0 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM12 11h2v1h-2zM15 11h2v1h-2zM19 11h1v1h-1zM23 11h1v1h-1zM0 12h2v1h-2zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h2v1h-2zM12 12h2v1h-2zM15 12h5v1h-5zM21 12h1v1h-1zM23 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM16 13h3v1h-3zM21 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM6 14h3v1h-3zM19 14h1v1h-1zM22 14h3v1h-3zM1 15h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h4v1h-4zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM2 16h6v1h-6zM10 16h4v1h-4zM15 16h7v1h-7zM8 17h1v1h-1zM13 17h1v1h-1zM15 17h2v1h-2zM20 17h2v1h-2zM23 17h2v1h-2zM0 18h7v1h-7zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM16 19h1v1h-1zM20 19h2v1h-2zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h4v1h-4zM16 20h6v1h-6zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM15 21h2v1h-2zM19 21h4v1h-4zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM13 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h4v1h-4zM20 23h2v1h-2zM23 23h1v1h-1zM0 24h7v1h-7zM8 24h6v1h-6zM15 24h5v1h-5zM23 24h2v1h-2z"/></svg>
+  <figcaption>pikijim.github.io</figcaption>
+</figure>
+<h1>PikiJim</h1>
+<footer>
+  <p>Touche-le. Ça pique un peu.</p>
+  <a href="https://github.com/pikijim">GitHub</a>
+</footer>
+<script>
+  const bouton = document.getElementById('piki');
+  const toile = bouton.querySelector('canvas');
+  const ctx = toile.getContext('2d');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const N = 64;
+  const piquants = Array.from({ length: N }, (_, i) => ({
+    a: i / N * Math.PI * 2, l: 1, v: 0, brut: .82 + (i * 37 % 19) / 19 * .36
+  }));
+  let L = 0, H = 0, souris = null, choc = 0, teinte = 0, prevu = 0;
+
+  function taille() {
+    const r = bouton.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    L = r.width; H = r.height;
+    toile.width = L * d; toile.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    demander();
+  }
+
+  function dessiner(t) {
+    prevu = 0;
+    const css = getComputedStyle(document.documentElement);
+    const encre = css.getPropertyValue('--encre'), ventre = css.getPropertyValue('--ventre');
+    const cx = L / 2, cy = H * .53, R = Math.min(H * .25, L * .22);
+    const dx = souris ? souris.x - cx : 0, dy = souris ? souris.y - cy : 0;
+    const dist = Math.hypot(dx, dy), vers = Math.atan2(dy, dx);
+    const pres = souris ? Math.max(0, 1 - dist / (R * 4)) : 0;
+    ctx.clearRect(0, 0, L, H);
+
+    // Les piquants s'allongent du côté du pointeur
+    ctx.fillStyle = encre;
+    for (const p of piquants) {
+      const face = Math.max(0, Math.cos(p.a - vers));
+      const souffle = calme.matches ? 0 : Math.sin(t / 700 + p.a * 3) * .05;
+      const but = p.brut + souffle + pres * face * .55 + choc * .6;
+      if (calme.matches) p.l = but;
+      else { p.v = (p.v + (but - p.l) * .16) * .78; p.l += p.v; }
+      const bout = R * (1 + .62 * p.l), w = .075;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(p.a - w) * R * .9, cy + Math.sin(p.a - w) * R * .9);
+      ctx.lineTo(cx + Math.cos(p.a) * bout, cy + Math.sin(p.a) * bout);
+      ctx.lineTo(cx + Math.cos(p.a + w) * R * .9, cy + Math.sin(p.a + w) * R * .9);
+      ctx.fill();
+    }
+    const rond = (x, y, r, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+    rond(cx, cy, R, encre);
+    rond(cx, cy + R * .1, R * .78, ventre);
+
+    // Les yeux suivent le pointeur
+    const k = Math.min(1, dist / R) * R * .08;
+    const cligne = !calme.matches && t % 4200 < 130;
+    for (const s of [-1, 1]) {
+      const x = cx + s * R * .3, y = cy - R * .08;
+      if (cligne) { ctx.fillStyle = encre; ctx.fillRect(x - R * .17, y, R * .34, R * .05); continue; }
+      rond(x, y, R * .21, '#fff');
+      rond(x + Math.cos(vers) * k, y + Math.sin(vers) * k, R * (.11 - choc * .04), encre);
+    }
+    ctx.strokeStyle = encre; ctx.lineWidth = R * .055; ctx.lineCap = 'round';
+    ctx.beginPath();
+    if (choc > .25) ctx.arc(cx, cy + R * .42, R * .09, 0, 7);
+    else ctx.arc(cx, cy + R * .27, R * .19, .35, Math.PI - .35);
+    ctx.stroke();
+
+    choc = choc > .01 ? choc * .955 : 0;
+    if (!calme.matches || choc) demander();
+  }
+  function demander() { if (!prevu) prevu = requestAnimationFrame(dessiner); }
+
+  addEventListener('pointermove', e => {
+    const r = bouton.getBoundingClientRect();
+    souris = { x: e.clientX - r.left, y: e.clientY - r.top };
+    demander();
+  });
+  document.documentElement.addEventListener('pointerleave', () => { souris = null; demander(); });
+  bouton.addEventListener('click', () => {
+    choc = 1;
+    teinte = (teinte + 1) % 3;
+    document.documentElement.dataset.teinte = teinte;
+    demander();
+  });
+  calme.addEventListener('change', demander);
+  new ResizeObserver(taille).observe(bouton);
+</script>
+</body>
+</html>
