@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réussir sa soirée Mont d'Or, le guide PikiJim</title>
+<meta name="description" content="Le guide d'une soirée Mont d'Or pour le Nouvel An : quantités par convive, planning minute par minute, recette de la boîte chaude et solutions en cas de pépin.">
+<meta name="theme-color" content="#ffc931">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23202a5c' d='M16 0l3 8 7-5-2 8 8 1-6 5 5 6-8 0 0 8-7-5-7 5 0-8-8 0 5-6-6-5 8-1-2-8 7 5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --jaune: #ffc931; --encre: #202a5c; --corail: #ff6f52; --creme: #fff3cf; --bois: #d98f4e; --bord: clamp(1rem, 5vw, 4rem); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--jaune); color: var(--encre); font: 400 1.125rem/1.55 Outfit, system-ui, sans-serif; }
+h1, h2 { font-family: "Bowlby One", Impact, sans-serif; font-weight: 400; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 8vw, 6.5rem); }
+h2 { font-size: clamp(1.7rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+p { max-width: 62ch; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid var(--corail); outline-offset: 3px; }
+.hero { padding: 1.25rem var(--bord) 0; overflow: hidden; }
+.hero > * { max-width: 1120px; margin-inline: auto; }
+.hero > a { display: block; }
+.hero h1 { margin-top: 1.5rem; }
+.hero .intro { font-size: 1.3rem; line-height: 1.45; margin-top: 1rem; }
+.hero svg { display: block; width: min(100%, 860px); margin: 0 auto; }
+section { padding: clamp(2.5rem, 7vw, 5.5rem) var(--bord); }
+section > * { max-width: 1120px; margin-inline: auto; }
+.plan { background: var(--encre); color: var(--creme); }
+.reglages { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin-bottom: 2.5rem; }
+.reglages label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.reglages input, .pas button { font: 400 1.6rem/1 "Bowlby One", Impact, sans-serif; height: 3.5rem; border: 0; color: var(--encre); background: var(--jaune); }
+.reglages input { padding: 0 .8rem; text-align: center; }
+#heure { width: 13rem; }
+.pas { display: flex; gap: 3px; }
+.pas button { width: 3.5rem; cursor: pointer; }
+.pas button:hover { background: var(--corail); }
+.pas input { width: 5rem; appearance: textfield; -moz-appearance: textfield; }
+.pas input::-webkit-inner-spin-button { appearance: none; }
+.deux { display: grid; grid-template-columns: 2fr 3fr; gap: 3rem; }
+.deux h3 { color: var(--jaune); margin-bottom: .8rem; font-size: 1.4rem; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid #ffffff40; }
+dd { margin: 0; font-weight: 600; text-align: right; }
+.note { margin-top: 1rem; font-size: 1rem; }
+ol { list-style: none; padding: 0; }
+#planning li { display: grid; grid-template-columns: 5.2rem 1fr; gap: 1rem; padding: .55rem 0; }
+#planning time { font: 400 1.15rem/1.5 "Bowlby One", Impact, sans-serif; color: var(--jaune); font-variant-numeric: tabular-nums; }
+#planning li:last-child { background: var(--corail); color: var(--encre); margin: .5rem -1rem 0; padding: .8rem 1rem; font-weight: 600; }
+#planning li:last-child time { color: inherit; }
+.recette ol { counter-reset: e; display: grid; gap: 1.6rem; }
+.recette li { counter-increment: e; display: grid; grid-template-columns: 4rem 1fr; }
+.recette li::before { content: counter(e); font: 400 2.8rem/1 "Bowlby One", Impact, sans-serif; color: var(--encre); }
+.table { background: var(--creme); }
+.sujets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2rem 3.5rem; }
+.sujets h3 { margin-bottom: .35rem; }
+.pepins details { border-top: 3px solid var(--encre); }
+.pepins details:last-of-type { border-bottom: 3px solid var(--encre); }
+summary { cursor: pointer; font-weight: 600; font-size: 1.25rem; padding: 1rem 0; }
+details p { padding-bottom: 1.2rem; }
+.sante { background: var(--corail); }
+.sante p + p { margin-top: 1rem; }
+footer { background: var(--encre); color: var(--creme); padding: 2.5rem var(--bord); font-size: 1rem; }
+footer > * { max-width: 1120px; margin-inline: auto; }
+footer p + p { margin-top: .8rem; }
+@media (max-width: 760px) {
+  .deux, .sujets { grid-template-columns: 1fr; }
+  .recette li { grid-template-columns: 3rem 1fr; }
+  .recette li::before { font-size: 2.1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vapeur path { animation: monte 4s ease-in-out infinite alternate; }
+  .vapeur path:nth-child(2) { animation-delay: -2s; }
+  @keyframes monte { from { transform: translateY(8px); } to { transform: translateY(-10px); } }
+}
+@media print { .hero svg, .reglages { display: none; } .plan, footer { background: none; color: #000; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a href="/">PikiJim</a>
+  <h1>Réussir sa soirée Mont d'Or</h1>
+  <p class="intro">Un fromage, un four, des patates. Le reste, c'est une question d'horaires, et Piki s'en occupe pour le Nouvel An.</p>
+  <svg viewBox="0 50 900 495" role="img" aria-label="Piki, une boule à piquants, prend son bain dans un Mont d'Or fondu">
+    <g class="vapeur" fill="none" stroke="#fff3cf" stroke-width="14" stroke-linecap="round">
+      <path d="M190 290c-30-35 30-55 0-95s25-50 5-80"/>
+      <path d="M715 290c30-35-30-55 0-95s-25-50-5-80"/>
+    </g>
+    <path fill="#202a5c" d="M533 243L581 250L533 257zM533 255L597 271L531 268zM531 267L591 291L527 280zM528 278L583 311L522 290zM523 289L572 328L516 300zM517 299L559 344L508 309zM509 308L544 358L499 317zM500 316L527 370L489 323zM490 322L509 379L478 328zM480 327L490 385L467 331zM468 331L470 388L455 333zM457 333L450 388L443 333zM445 333L430 386L432 331zM433 331L412 381L420 327zM422 328L394 373L410 322zM411 323L377 363L400 316zM401 317L363 351L391 308zM392 309L350 337L383 299zM384 300L339 321L377 289zM378 290L331 304L372 278zM373 280L308 292L369 267zM369 268L304 271L367 255zM367 257L304 250L367 243zM367 245L306 229L369 232zM369 233L312 209L373 220zM372 222L320 191L378 210zM377 211L330 173L384 200zM383 201L343 157L392 191zM391 192L358 144L401 183zM400 184L375 133L411 177zM410 178L393 124L422 172zM420 173L411 118L433 169zM432 169L431 115L445 167zM443 167L450 115L457 167zM455 167L469 117L468 169zM467 169L488 122L480 173zM478 172L505 129L490 178zM489 177L521 139L500 184zM499 183L536 151L509 192zM508 191L562 153L517 201zM516 200L574 170L523 211zM522 210L583 189L528 222zM527 220L589 209L531 233zM531 232L593 229L533 245z"/>
+    <circle cx="450" cy="250" r="92" fill="#202a5c"/>
+    <circle cx="450" cy="259" r="72" fill="#ff6f52"/>
+    <circle cx="422" cy="248" r="19" fill="#fff"/><circle cx="478" cy="248" r="19" fill="#fff"/>
+    <circle cx="425" cy="254" r="10" fill="#202a5c"/><circle cx="475" cy="254" r="10" fill="#202a5c"/>
+    <path d="M432 279q18 17 36 0" fill="none" stroke="#202a5c" stroke-width="6" stroke-linecap="round"/>
+    <path fill="#fff3cf" d="M105 390c-10-55 45-78 95-66 35-30 90-30 125-12 45-22 85 6 125 2 45 6 80-22 125-4 45-20 95-12 120 14 55-12 108 14 100 66z"/>
+    <path fill="none" stroke="#d98f4e" stroke-width="7" stroke-linecap="round" d="M200 350q35-20 70 0t70 0M560 348q35-20 70 0t70 0"/>
+    <path fill="#d98f4e" d="M90 380h720v165H90z"/>
+    <path fill="#202a5c" opacity=".16" d="M90 505h720v40H90z"/>
+    <path fill="#fff3cf" d="M160 378h590c0 30-32 30-34 4-4 60-46 60-50 4-2 26-30 26-32 0H330c-2 95-58 95-60 0-2 45-44 45-46 0-4 24-60 24-64-8z"/>
+  </svg>
+</header>
+
+<main>
+<section class="plan" aria-labelledby="t-plan">
+  <h2 id="t-plan">Votre soirée, à l'heure près</h2>
+  <div class="reglages">
+    <div><label for="nb">Convives</label>
+      <div class="pas"><button type="button" id="moins" aria-label="Un convive de moins">−</button><input id="nb" type="number" inputmode="numeric" min="1" max="30" value="4"><button type="button" id="plus" aria-label="Un convive de plus">+</button></div></div>
+    <div><label for="heure">On passe à table à</label><input id="heure" type="time" value="20:30"></div>
+  </div>
+  <div class="deux">
+    <div><h3>Les courses</h3><dl id="courses" aria-live="polite"></dl>
+      <p class="note">Base : 125 g de fromage par personne, avec charcuterie et pommes de terre. Pour de gros mangeurs, ajoutez une petite boîte. Le 31, beaucoup de magasins ferment plus tôt : passez chez le fromager en premier.</p></div>
+    <div><h3>Le planning</h3><ol id="planning"></ol></div>
+  </div>
+</section>
+
+<section class="recette" aria-labelledby="t-rec">
+  <h2 id="t-rec">La boîte chaude, pas à pas</h2>
+  <ol>
+    <li><div><h3>Préparez la boîte</h3><p>Retirez tout emballage plastique ou papier. Glissez le couvercle en bois sous la boîte, puis emballez le fond et les côtés d'aluminium. Posez le tout sur une plaque à rebord : le fromage aime s'échapper.</p></div></li>
+    <li><div><h3>Creusez un puits</h3><p>À la cuillère, faites un trou au centre de la croûte. Gardez ce que vous retirez, vous le reposerez dessus.</p></div></li>
+    <li><div><h3>Ajoutez le vin blanc et l'ail</h3><p>Comptez 5 cl de vin blanc sec pour une boîte de 500 g, idéalement un savagnin du Jura. L'ail est facultatif : une gousse hachée finement suffit. Refermez avec la croûte mise de côté.</p></div></li>
+    <li><div><h3>Enfournez à 220 °C pendant 25 minutes</h3><p>Le four doit être déjà chaud. Une grosse boîte demande plus de temps. C'est prêt quand la croûte est dorée et que le cœur est liquide et bouillonne.</p></div></li>
+    <li><div><h3>Servez tout de suite</h3><p>Posez la boîte sur un dessous-de-plat et nappez à la cuillère. La croûte se mange. Une boîte tiédie repart 5 minutes au four.</p></div></li>
+  </ol>
+</section>
+
+<section class="table" aria-labelledby="t-tab">
+  <h2 id="t-tab">Ce qu'on met autour</h2>
+  <div class="sujets">
+    <div><h3>Le bon fromage</h3><p>Cherchez la mention AOP, la sangle d'épicéa et une croûte plissée. Il se vend du 10 septembre au 10 mai. S'il est souple sous le doigt, il est prêt pour ce soir.</p></div>
+    <div><h3>Les pommes de terre</h3><p>Prenez une variété à chair ferme, comme la charlotte ou la ratte. Cuisez-les à l'eau avec la peau, puis passez-les 10 minutes au four pour qu'elles croustillent.</p></div>
+    <div><h3>La saucisse de Morteau</h3><p>Départ à l'eau froide, sans la piquer. Si elle est crue, comptez 45 minutes dès que l'eau frémit, sans jamais la faire bouillir. Si elle est vendue cuite, suivez l'emballage.</p></div>
+    <div><h3>Du croquant et de l'acide</h3><p>Cornichons, petits oignons, salade de mâche ou d'endives bien vinaigrée. C'est ce qui permet d'atteindre minuit sans sieste.</p></div>
+    <div><h3>Sans viande</h3><p>Remplacez la charcuterie par des champignons poêlés, du brocoli rôti et du pain de campagne grillé. Pour des végétariens stricts, demandez au fromager quelle présure est utilisée.</p></div>
+    <div><h3>À boire</h3><p>Un blanc sec du Jura, chardonnay ou savagnin, prolonge celui de la recette. Sans alcool : jus de pomme brut ou infusion bien chaude. Gardez les bulles pour minuit.</p></div>
+    <div><h3>Avant</h3><p>Restez léger : bouillon chaud, radis, crudités. Pas de feuilletés ni de cubes de fromage à l'apéritif.</p></div>
+    <div><h3>Après</h3><p>Clémentines, salade d'agrumes ou sorbet. La bûche peut attendre le 1<sup>er</sup> janvier.</p></div>
+  </div>
+</section>
+
+<section class="pepins" aria-labelledby="t-pep">
+  <h2 id="t-pep">En cas de pépin</h2>
+  <details><summary>Le cœur est encore ferme</summary><p>Remettez la boîte au four par tranches de 5 minutes. Si la croûte brunit trop vite, couvrez-la d'aluminium.</p></details>
+  <details><summary>Ça déborde dans le four</summary><p>C'est à cela que sert la plaque à rebord. Resserrez l'aluminium autour de la boîte et continuez la cuisson.</p></details>
+  <details><summary>Les invités sont en retard</summary><p>N'enfournez pas le fromage avant leur arrivée. Les saucisses attendent dans leur eau chaude à feu très doux, les pommes de terre au four éteint.</p></details>
+  <details><summary>Je n'ai plus de vin blanc</summary><p>Faites sans, ou mettez un peu de bouillon. Le fromage fond très bien tout seul.</p></details>
+  <details><summary>Il en reste</summary><p>Mettez-le au réfrigérateur sans le laisser traîner jusqu'à la fin de la fête. Le lendemain, réchauffez-le jusqu'à ébullition, dans un gratin de pommes de terre par exemple.</p></details>
+</section>
+
+<section class="sante" aria-labelledby="t-san">
+  <h2 id="t-san">Lait cru : qui doit faire attention</h2>
+  <p>Le Mont d'Or est un fromage au lait cru. L'Anses recommande aux femmes enceintes, aux jeunes enfants, aux personnes immunodéprimées et aux plus de 65 ans d'éviter ces fromages, sauf s'ils sont bien cuits. Retirer la croûte ne suffit pas.</p>
+  <p>Un cœur simplement tiède n'est pas bien cuit. Pour ces convives, le plus simple est de prévoir du comté ou du gruyère, des pâtes pressées cuites que l'Anses cite comme exception.</p>
+</section>
+</main>
+
+<footer>
+  <p>Sources : <a href="https://www.jura-tourism.com/recette-de-cuisine/boite-chaude/">Jura Tourisme</a> (recette et proportions), <a href="https://www.macommune.info/comment-bien-cuire-la-saucisse-de-morteau">macommune.info</a> (saucisse de Morteau), <a href="https://inao.gouv.fr/node/3499/printable/pdf">INAO</a> (appellation), <a href="https://www.anses.fr/fr/content/fromages-au-lait-cru-quels-risques-pour-la-sante-et-comment-mieux-les-prevenir">Anses</a> (lait cru).</p>
+  <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Prévoyez qui conduit.</p>
+</footer>
+<script>
+const $ = id => document.getElementById(id), nb = $('nb'), heure = $('heure');
+const etapes = [ // minutes avant de passer à table
+  [80, 'Pommes de terre dans l\'eau froide salée. Comptez 25 minutes après l\'ébullition.'],
+  [70, 'Saucisses de Morteau dans l\'eau froide, sans les piquer. Puis 45 minutes à frémissement.'],
+  [60, 'Fromage hors du réfrigérateur.'],
+  [50, 'Four à 220 °C. Lavez la salade, dressez la charcuterie.'],
+  [40, 'Égouttez les pommes de terre. Préparez la boîte : puits, vin blanc, ail.'],
+  [30, 'Fromage au four.'],
+  [15, 'Pommes de terre au four, à côté du fromage.'],
+  [10, 'Tranchez les saucisses, assaisonnez la salade.'],
+  [5, 'Sortez tout du four.'],
+  [0, 'À table !']
+];
+const s = (n, un, plusieurs) => n + ' ' + (n > 1 ? plusieurs : un);
+const lire = () => Math.min(30, Math.max(1, Math.round(+nb.value) || 1));
+function maj() {
+  const n = lire(), quarts = Math.ceil(n / 2), g = Math.floor(quarts / 2), p = quarts % 2;
+  const boites = [g && s(g, 'boîte', 'boîtes') + ' de 500 g', p && s(p, 'boîte', 'boîtes') + ' de 250 g'].filter(Boolean).join(' + ');
+  const lignes = [
+    ['Mont d\'Or AOP', boites],
+    ['Vin blanc sec, pour la recette', (quarts * 2.5).toLocaleString('fr-FR') + ' cl'],
+    ['Pommes de terre moyennes', n * 3],
+    ['Saucisses de Morteau', Math.ceil(n / 2)],
+    ['Jambon cru', s(n * 2, 'tranche', 'tranches')],
+    ['Ail', s(Math.ceil(quarts / 2), 'gousse', 'gousses')],
+    ['Cornichons', s(Math.ceil(n / 8), 'bocal', 'bocaux')],
+    ['Salade', s(Math.ceil(n / 5), 'grand saladier', 'grands saladiers')]
+  ];
+  $('courses').innerHTML = lignes.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const [h, m] = (heure.value || '20:30').split(':').map(Number);
+  $('planning').innerHTML = etapes.map(([d, t]) => {
+    const x = (h * 60 + m - d + 1440) % 1440;
+    return `<li><time>${Math.floor(x / 60)}h${String(x % 60).padStart(2, '0')}</time><span>${t}</span></li>`;
+  }).join('');
+}
+const pas = d => { nb.value = Math.min(30, Math.max(1, lire() + d)); maj(); };
+$('moins').onclick = () => pas(-1);
+$('plus').onclick = () => pas(1);
+nb.oninput = heure.oninput = maj;
+nb.onchange = () => { nb.value = lire(); };
+maj();
+</script>
+</body>
+</html>
